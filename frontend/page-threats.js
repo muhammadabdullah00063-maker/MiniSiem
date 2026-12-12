@@ -1,7 +1,7 @@
 "use strict";
 
 (() => {
-  const { escapeHtml, mountShell, showToast, apiGet, apiPost, RULE_INFO, EVENT_LABELS, SEVERITY_POINTS } = MiniSIEM;
+  const { escapeHtml, mountShell, showToast, apiGet, apiPost, RULE_INFO, EVENT_LABELS, SEVERITY_POINTS, IS_STATIC_DEMO } = MiniSIEM;
 
   const state = {
     data: null,
@@ -193,7 +193,9 @@
       try {
         const data = await apiPost("/api/run");
         renderAll(data);
-        showToast("Re-scanned logs cleanly.");
+        showToast(IS_STATIC_DEMO
+          ? "Showing the bundled demo scan. Live scans require the local app."
+          : "Re-scanned logs cleanly.");
       } catch (err) {
         showToast(err.message, "error");
       }

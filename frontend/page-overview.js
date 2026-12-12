@@ -1,7 +1,7 @@
 "use strict";
 
 (() => {
-  const { escapeHtml, mountShell, showToast, apiGet, apiPost, animateNumber, RULE_INFO, EVENT_LABELS } = MiniSIEM;
+  const { escapeHtml, mountShell, showToast, apiGet, apiPost, animateNumber, RULE_INFO, EVENT_LABELS, IS_STATIC_DEMO } = MiniSIEM;
 
   const state = {
     data: null,
@@ -231,7 +231,9 @@
         const data = await apiPost("/api/run");
         applyData(data);
         const cnt = data.detection ? data.detection.alert_count : 0;
-        showToast(`Scan complete — ${cnt} alert(s) found.`);
+        showToast(IS_STATIC_DEMO
+          ? `Demo snapshot loaded — ${cnt} alert(s). Live scans require the local app.`
+          : `Scan complete — ${cnt} alert(s) found.`);
       } catch (err) {
         showToast(err.message, "error");
       }

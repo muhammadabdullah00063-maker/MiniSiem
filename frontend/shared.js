@@ -1,6 +1,10 @@
 "use strict";
 
 const MiniSIEM = (() => {
+  const IS_STATIC_DEMO = window.location.hostname.endsWith(".github.io")
+    || new URLSearchParams(window.location.search).get("staticDemo") === "1";
+  let demoStatePromise = null;
+
   const RULE_INFO = {
     BRUTE_FORCE: {
       title: "Brute Force Guard",
@@ -140,6 +144,8 @@ const MiniSIEM = (() => {
     `;
 
     initTheme();
+    const engineStatus = document.getElementById("engine-status-text");
+    if (engineStatus && IS_STATIC_DEMO) engineStatus.textContent = "Static Demo Data";
     document.getElementById("btn-theme").addEventListener("click", () => {
       const cur = document.documentElement.getAttribute("data-theme") || "light";
       applyTheme(cur === "dark" ? "light" : "dark");
@@ -160,7 +166,7 @@ const MiniSIEM = (() => {
     const box = document.getElementById("engine-status");
     const txt = document.getElementById("engine-status-text");
     if (box) box.classList.toggle("busy", busy);
-    if (txt) txt.textContent = busy ? label : "C++ Engine Ready";
+    if (txt) txt.textContent = busy ? label : (IS_STATIC_DEMO ? "Static Demo Data" : "C++ Engine Ready");
   }
 
   let toastTimer = null;
@@ -173,9 +179,26 @@ const MiniSIEM = (() => {
     toastTimer = setTimeout(() => el.classList.add("hidden"), 4200);
   }
 
+  async function loadDemoState() {
+    if (!demoStatePromise) {
+      demoStatePromise = (async () => {
+        const res = await fetch("./demo-state.json", { cache: "no-store" });
+        if (!res.ok) throw new Error(`Demo snapshot unavailable (HTTP ${res.status}).`);
+        return res.json();
+      })();
+    }
+    return demoStatePromise;
+  }
+
   async function apiGet(url) {
-    setBusy(true, "Syncing...");
+    setBusy(true, IS_STATIC_DEMO ? "Loading demo..." : "Syncing...");
     try {
+      if (IS_STATIC_DEMO) {
+        if (url !== "/api/state") throw new Error("This endpoint is unavailable in the static demo.");
+        const json = await loadDemoState();
+        updateNavCounts(json);
+        return json;
+      }
       const res = await fetch(url);
       const json = await res.json();
       if (!res.ok) throw new Error(json.error || `HTTP ${res.status}`);
@@ -187,8 +210,28 @@ const MiniSIEM = (() => {
   }
 
   async function apiPost(url, body = {}) {
-    setBusy(true, "Scanning...");
+    setBusy(true, IS_STATIC_DEMO ? "Loading demo..." : "Scanning...");
     try {
+      if (IS_STATIC_DEMO) {
+        const data = await loadDemoState();
+        if (url === "/api/run" || url === "/api/select" || url === "/api/export") {
+          updateNavCounts(data);
+          return data;
+        }
+        if (url === "/api/search") {
+          const query = String(body.query || "").trim();
+          const matches = data.events
+            .filter((event) => event.valid && (event.ip === query || event.user === query))
+            .map(({ time, ip, user, type, detail }) => ({ time, ip, user, type, detail }));
+          updateNavCounts(data);
+          return {
+            matches,
+            summary: `${matches.length} event(s) found.`,
+            cli_output: "Exact search on the static demo snapshot.",
+          };
+        }
+        throw new Error("The hosted demo is read-only. Uploading logs, adding events, and saving rules require the local app.");
+      }
       const res = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -227,6 +270,7 @@ const MiniSIEM = (() => {
     RULE_INFO,
     EVENT_LABELS,
     SEVERITY_POINTS,
+    IS_STATIC_DEMO,
     escapeHtml,
     mountShell,
     updateNavCounts,

@@ -1,7 +1,7 @@
 "use strict";
 
 (() => {
-  const { mountShell, showToast, apiGet, apiPost } = MiniSIEM;
+  const { mountShell, showToast, apiGet, apiPost, IS_STATIC_DEMO } = MiniSIEM;
 
   function render(data) {
     const rep = document.getElementById("report-pre");
@@ -14,6 +14,10 @@
 
   async function init() {
     mountShell("report");
+    if (IS_STATIC_DEMO) {
+      document.getElementById("btn-generate").textContent = "Reload Demo Report";
+      document.getElementById("report-download").href = "./incident_report.txt";
+    }
     try {
       const data = await apiGet("/api/state");
       render(data);
@@ -29,7 +33,9 @@
       try {
         const data = await apiPost("/api/export");
         render(data);
-        showToast("Fresh report exported to incident_report.txt.");
+        showToast(IS_STATIC_DEMO
+          ? "Loaded the report from the bundled demo snapshot."
+          : "Fresh report exported to incident_report.txt.");
       } catch (err) {
         showToast(err.message, "error");
       }
