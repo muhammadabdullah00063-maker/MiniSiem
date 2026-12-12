@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini SIEM — Report &amp; CLI</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside id="app-sidebar" class="sidebar"></aside>
+
+    <main class="main-wrap">
+      <header class="page-header">
+        <div>
+          <div class="page-kicker">05 / Report &amp; Engine</div>
+          <h1>Export findings &amp; inspect the C++ engine</h1>
+          <p class="page-subtitle">Generate an official <code>incident_report.txt</code> summary or peek at the raw <code>siem.exe</code> CLI output.</p>
+        </div>
+        <div class="header-actions">
+          <button id="btn-copy" class="btn" type="button">Copy Report</button>
+          <a href="/api/report/download" download="incident_report.txt" class="btn">Download .txt</a>
+          <button id="btn-generate" class="btn btn-primary" type="button">Generate Fresh Report</button>
+        </div>
+      </header>
+
+      <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+      <section class="two-col">
+        <div class="card">
+          <div class="panel-head">
+            <div>
+              <h2>Incident Report Preview</h2>
+              <p class="panel-desc">Written by <code>siem.exe</code> option 8 into <code>incident_report.txt</code>.</p>
+            </div>
+          </div>
+          <pre id="report-pre" class="terminal-box">Click "Generate Fresh Report" to export and preview incident_report.txt.</pre>
+        </div>
+
+        <div class="card">
+          <div class="panel-head">
+            <div>
+              <h2>Under the Hood: C++ CLI</h2>
+              <p class="panel-desc">This web UI runs the untouched <code>siem.exe</code> binary via standard input/output.</p>
+            </div>
+          </div>
+
+          <div class="pills" style="margin-bottom:12px;">
+            <span class="pill">1. Load Events</span>
+            <span class="pill">2. Load Rules</span>
+            <span class="pill">3. Run Detection</span>
+            <span class="pill">4. Alerts</span>
+            <span class="pill">6. Risk &amp; Blocklist</span>
+            <span class="pill">7. Heatmap</span>
+          </div>
+
+          <pre id="cli-pre" class="terminal-box">(Waiting for C++ engine output...)</pre>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/shared.js"></script>
+  <script src="/page-report.js"></script>
+</body>
+</html>
