@@ -139,7 +139,7 @@
         <tr>
           <td class="mono hint">${e.line}</td>
           <td class="mono">${escapeHtml(e.time || "—")}</td>
-          <td>${e.ip ? `<a href="/threats.html?ip=${encodeURIComponent(e.ip)}" class="ip-chip" style="text-decoration:none;">${escapeHtml(e.ip)}</a>` : "—"}</td>
+          <td>${e.ip ? `<a href="./threats.html?ip=${encodeURIComponent(e.ip)}" class="ip-chip" style="text-decoration:none;">${escapeHtml(e.ip)}</a>` : "—"}</td>
           <td>${escapeHtml(e.user || "—")}</td>
           <td>
             <span class="sev-pill ${e.type === "PRIV_ESC" ? "CRITICAL" : e.type === "LOGIN_FAIL" ? "HIGH" : e.type === "CONN" ? "MEDIUM" : "LOW"}">

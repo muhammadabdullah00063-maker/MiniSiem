@@ -185,7 +185,7 @@
         <span class="mono" style="font-size:0.78rem; color:var(--muted);">[${escapeHtml(active.ev.time)}] ${escapeHtml(active.ev.type)}</span>
         <div style="font-weight:700; margin-top:2px;">${escapeHtml(active.story)}</div>
       </div>
-      <a href="/threats.html?ip=${encodeURIComponent(active.ev.ip)}" class="btn btn-sm">Open Full IP Dossier &rarr;</a>
+      <a href="./threats.html?ip=${encodeURIComponent(active.ev.ip)}" class="btn btn-sm">Open Full IP Dossier &rarr;</a>
     `;
   }
 

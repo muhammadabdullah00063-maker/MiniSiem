@@ -89,11 +89,11 @@ const MiniSIEM = (() => {
 
   function mountShell(activePage) {
     const navItems = [
-      { id: "overview", href: "/index.html", label: "Overview", badgeId: null, icon: '<path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>' },
-      { id: "threats", href: "/threats.html", label: "Threats & IPs", badgeId: "nav-alerts-count", icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>' },
-      { id: "logs", href: "/logs.html", label: "Log Explorer", badgeId: "nav-events-count", icon: '<path d="M4 6h16M4 12h16M4 18h10"/>' },
-      { id: "rules", href: "/rules.html", label: "Rules Studio", badgeId: "nav-rules-count", icon: '<path d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>' },
-      { id: "report", href: "/report.html", label: "Report & CLI", badgeId: null, icon: '<path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>' },
+      { id: "overview", href: "./index.html", label: "Overview", badgeId: null, icon: '<path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>' },
+      { id: "threats", href: "./threats.html", label: "Threats & IPs", badgeId: "nav-alerts-count", icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>' },
+      { id: "logs", href: "./logs.html", label: "Log Explorer", badgeId: "nav-events-count", icon: '<path d="M4 6h16M4 12h16M4 18h10"/>' },
+      { id: "rules", href: "./rules.html", label: "Rules Studio", badgeId: "nav-rules-count", icon: '<path d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>' },
+      { id: "report", href: "./report.html", label: "Report & CLI", badgeId: null, icon: '<path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>' },
     ];
 
     const sidebar = document.getElementById("app-sidebar");
@@ -101,7 +101,7 @@ const MiniSIEM = (() => {
 
     sidebar.innerHTML = `
       <div>
-        <a href="/index.html" class="brand">
+        <a href="./index.html" class="brand">
           <div class="brand-mark" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>

@@ -154,7 +154,7 @@
         </div>
 
         <div style="margin-top:12px; display:flex; justify-content:flex-end;">
-          <a href="/logs.html?q=${encodeURIComponent(ip)}" class="btn btn-sm">Open in Log Explorer &rarr;</a>
+          <a href="./logs.html?q=${encodeURIComponent(ip)}" class="btn btn-sm">Open in Log Explorer &rarr;</a>
         </div>
       </div>
     `;
